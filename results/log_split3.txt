@@ -1,0 +1,4 @@
+split3 SFT 183s {'train': 43, 'one': 1, 'both': 0}
+split3 T=0.5 302s {'train': 51, 'one': 3, 'both': 0}
+split3 T=1.0 602s {'train': 51, 'one': 3, 'both': 0}
+split3 T=1.5 574s {'train': 42, 'one': 3, 'both': 0}

@@ -7,7 +7,7 @@ from common import *
 SEED, OUT = 20261230, ROOT / "results" / "task1.json"
 FORMATS = {"2+9=": "{a}+{b}=", "2 + 9 =": "{a} + {b} =", "2+9": "{a}+{b}",
            "What is 2+9?": "What is {a}+{b}?", "add 2 and 9": "add {a} and {b}"}
-NEW_WORDS = ("banana river window orange pencil garden rocket silver monkey bridge coffee summer violin "
+NEW_WORDS = ("pillow river lantern orange pencil garden rocket silver monkey bridge coffee summer violin "
              "castle engine forest guitar hammer island jacket kitchen lemon mirror needle ocean planet "
              "rabbit saddle tiger umbrella valley winter yellow zebra anchor basket candle dragon eagle feather").split()
 
