@@ -61,7 +61,7 @@ ta = table(["入力の形", "問題数", *N.values()],
 P = {m: [q["p"] for q in R[m]["add"]["2+9="]] for m in ("sft", "grpo")}
 bins = [0, .05, .2, .4, .6, .8, .95, 1.0001]; lab = ["〜5%", "5〜20", "20〜40", "40〜60", "60〜80", "80〜95", "95%〜"]
 H = {m: [sum(a <= p < b for p in P[m]) for a, b in zip(bins, bins[1:])] for m in P}
-fg, ax = plt.subplots(figsize=(5.6, 1.65))
+fg, ax = plt.subplots(figsize=(5.4, 1.3))
 for k, (m, c) in enumerate((("sft", GY), ("grpo", BL))):
     for i, v in enumerate(H[m]):
         ax.bar(i + (k - .5) * .38, v, .36, color=c, label=N[m] if not i else None)
