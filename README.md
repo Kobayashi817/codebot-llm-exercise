@@ -10,3 +10,4 @@
 - `own_codes.txt`：TinyCodes にない評価用コード30件
 - `results/`：全応答と学習中の記録
 - 課題1の `eval1.py` は、計画の記録後に未学習の単語2語を差し替えた（banana、window がSFTのデータに含まれていたため pillow、lantern に変更。結果が出る前の変更）
+- `AI利用記録.md`：AIとの対話の要点と分担

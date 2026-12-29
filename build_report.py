@@ -190,6 +190,6 @@ page(2, "左右を入れ替えた式の学習の有無でみた<br>GRPOの汎化
 <p>公式のGRPOとの違いは、同じ長さの入力をまとめて生成する点、生成の上限を16トークンにした点、反復数とバッチの大きさである。SFTでは計算を省くため、損失に関係しない末尾の余白を除いた。</p>
 <p class="n">実験コード：<code>github.com/Kobayashi817/codebot-llm-exercise</code></p>
 <h2>8　担当とAIの利用記録</h2>
-<p class="n">担当：<span class="todo">（各自の担当を記入）</span></p>
-<p class="n">AIの利用：Claude Codeを実験計画、仮説、実装、実行、集計、考察、本文の作成に用いた。対話の記録：<span class="todo">（保存先を記入）</span></p>
+<p class="n">担当：一人で全体を担当し、作業にはClaude Codeを用いた。</p>
+<p class="n">AIの利用：Claude Codeを実験計画、仮説、実装、実行、集計、考察、本文の作成に用いた。人とAIの分担と対話の要点は、上記リポジトリの「AI利用記録.md」に残した。</p>
 """)
