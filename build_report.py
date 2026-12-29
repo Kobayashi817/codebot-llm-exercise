@@ -110,7 +110,7 @@ page(1, "CodeBotの3モデルは何を覚えたのか<br>―入力の形と単�
 <li>81問すべてが学習済みなので、GRPOの効果が未学習の式に及ぶかはこの課題では分からない。課題2で、一部の式を除いて学習し直して調べる。</li></ul>
 <h2>6　実行環境と再現方法</h2>
 <p class="n">Apple M4（メモリ24GB、macOS 26.5.1）、Python 3.14.5、PyTorch 2.16.0（MPS）。公式コードは<code>c9b6e2e</code>、モデルは<code>koki0702/zero-llm-data</code>のものを用いた。評価コードはテスト7件に合格し、一括生成の結果が公式の生成関数と一致することも確認した。手順は<code>README.md</code>に記載した。</p>
-<p class="n">実験コード：<span class="todo">（GitHubのURLを記入）</span>　AIの利用：Claude Codeを実験計画、実装、実行、集計、考察、本文の作成に用いた。</p>
+<p class="n">実験コード：<code>github.com/Kobayashi817/codebot-llm-exercise</code>　AIの利用：Claude Codeを実験計画、実装、実行、集計、考察、本文の作成に用いた。</p>
 """)
 
 # ---------- 課題2 ----------
@@ -153,7 +153,7 @@ print("task2", {(r, p): (cnt(r, p), rate(r, p), pr(r, p)) for r in names for p i
 page(2, "左右を入れ替えた式の学習の有無でみた<br>GRPOの汎化", f"""
 <h2>1　目的と仮説</h2>
 <p>課題1では、GRPO後のモデルが足し算81問のうち67問に正解した。しかし81問はすべて学習に使われており、未学習の式にも効果があるかは分からない。そこで一部の式を除いて学習し直した。未学習の式には、<code>9+2</code>を学習して<code>2+9</code>を学習していない場合と、どちらも学習していない場合がある。両者を分けなければ、足し算ができるようになったのか、左右の入れ替えに対応しただけなのかを区別できない。</p>
-<p>本番の実行前に、次の仮説を<code>plan.md</code>に記録した（ローカルのコミット<code>a2fe964</code>）。</p>
+<p>本番の実行前に、次の仮説を<code>plan.md</code>に記録した（コミット<code>4b6e05f</code>）。</p>
 <ul><li><b>仮説1</b>　学習用の正答率は上がる。片側だけ除いた式の上昇は学習用より小さく、両側を除いた式はほとんど上がらない。</li>
 <li><b>仮説2</b>　生成温度が低いと、8回答の報酬が同じになって学習に使えない問題が増え、学習用の伸びが教科書の設定より小さくなる。</li>
 <li><b>仮説3</b>　生成温度が高いと、報酬は得るが数字だけではない回答が増え、共通の採点では誤答が増える。</li></ul>
@@ -188,7 +188,7 @@ page(2, "左右を入れ替えた式の学習の有無でみた<br>GRPOの汎化
 <p>Apple M4（メモリ24GB、macOS 26.5.1）、Python 3.14.5、PyTorch 2.16.0（MPS）を用いた。公式コードは<code>c9b6e2e</code>、事前学習モデルは<code>koki0702/zero-llm-data</code>のものである。3分割を同時に実行し、GRPOは1回あたり{min(map(min,sec.values())):.0f}〜{max(map(max,sec.values())):.0f}秒かかった。次の順に実行すると再現できる。評価コードはテスト7件に合格した。</p>
 <p class="n"><code>bash setup.sh</code> → <code>python -m unittest test_eval</code> → <code>python train2.py 1</code>（2、3も同様） → <code>python sum2.py</code></p>
 <p>公式のGRPOとの違いは、同じ長さの入力をまとめて生成する点、生成の上限を16トークンにした点、反復数とバッチの大きさである。SFTでは計算を省くため、損失に関係しない末尾の余白を除いた。</p>
-<p class="n">実験コード：<span class="todo">（GitHubのURLを記入）</span></p>
+<p class="n">実験コード：<code>github.com/Kobayashi817/codebot-llm-exercise</code></p>
 <h2>8　担当とAIの利用記録</h2>
 <p class="n">担当：<span class="todo">（各自の担当を記入）</span></p>
 <p class="n">AIの利用：Claude Codeを実験計画、仮説、実装、実行、集計、考察、本文の作成に用いた。対話の記録：<span class="todo">（保存先を記入）</span></p>
