@@ -1,0 +1,167 @@
+celsius = float(input('Enter the temperature in Celsius: '))
+kelvin = celsius + 273.15
+print(f'Temperature in Kelvin: {kelvin:.2f}')
+<|endoftext|>
+seats = int(input('How many seats are in the lecture room? '))
+students = int(input('How many students are registered? '))
+if students > seats:
+    print('The room is too small.')
+else:
+    print('Everyone can sit down.')
+<|endoftext|>
+loans = {'Aoki': 2, 'Baba': 0, 'Chiba': 5}
+for person, books in loans.items():
+    if books > 3:
+        print(f'{person} has borrowed too many books.')
+<|endoftext|>
+pages = int(input('Enter the number of pages in the thesis: '))
+sheets = (pages + 1) // 2
+print(f'You need {sheets} sheets for double-sided printing.')
+<|endoftext|>
+def stamp_count(postage, stamp):
+    count = postage // stamp
+    if postage % stamp:
+        count += 1
+    return count
+<|endoftext|>
+rainfall = [0, 12, 3, 0, 25, 7, 0]
+dry_days = 0
+for amount in rainfall:
+    if amount == 0:
+        dry_days += 1
+print(f'Dry days this week: {dry_days}')
+<|endoftext|>
+def train_delay_message(minutes):
+    if minutes == 0:
+        return 'on time'
+    return f'delayed by {minutes} minutes'
+<|endoftext|>
+import math
+radius = float(input('Enter the radius of the pond in meters: '))
+fence = 2 * math.pi * radius
+print(f'You need {fence:.1f} meters of fence.')
+<|endoftext|>
+attendance = [True, True, False, True, False]
+absent = attendance.count(False)
+if absent >= 3:
+    print('You cannot take the final exam.')
+else:
+    print(f'You have been absent {absent} times.')
+<|endoftext|>
+def split_bento_cost(total, people):
+    share = total // people
+    rest = total % people
+    return share, rest
+<|endoftext|>
+kanji = input('Enter a kanji you learned today: ')
+with open('kanji_log.txt', 'a') as f:
+    f.write(kanji + '\n')
+print('Saved to the log.')
+<|endoftext|>
+levels = [3.2, 3.8, 4.1, 4.6]
+limit = 4.0
+for hour, level in enumerate(levels):
+    if level > limit:
+        print(f'River warning at hour {hour}')
+        break
+<|endoftext|>
+def is_library_open(day, hour):
+    if day == 'Sunday':
+        return False
+    return 9 <= hour < 20
+<|endoftext|>
+import random
+members = ['Ito', 'Kato', 'Sato', 'Goto']
+random.shuffle(members)
+print('Presentation order:')
+for number, member in enumerate(members, 1):
+    print(number, member)
+<|endoftext|>
+battery = int(input('Enter the battery level of the sensor: '))
+while battery > 20:
+    battery -= 15
+    print(f'Measurement done, battery at {battery}%')
+print('Please replace the battery.')
+<|endoftext|>
+def moving_average(values, width):
+    result = []
+    for i in range(len(values) - width + 1):
+        result.append(sum(values[i:i + width]) / width)
+    return result
+<|endoftext|>
+steps = int(input('How many stairs did you climb today? '))
+height = steps * 0.18
+print(f'You climbed {height:.1f} meters.')
+<|endoftext|>
+ticket = {'adult': 1200, 'student': 800, 'child': 500}
+kind = input('Which ticket do you need? ')
+if kind in ticket:
+    print(f'The price is {ticket[kind]} yen.')
+else:
+    print('That ticket does not exist.')
+<|endoftext|>
+def remove_blank_lines(text):
+    lines = text.split('\n')
+    kept = [line for line in lines if line.strip()]
+    return '\n'.join(kept)
+<|endoftext|>
+votes = ['ramen', 'curry', 'ramen', 'soba', 'curry', 'ramen']
+tally = {}
+for vote in votes:
+    tally[vote] = tally.get(vote, 0) + 1
+print(tally)
+<|endoftext|>
+from datetime import date
+deadline = date(2026, 12, 29)
+left = (deadline - date.today()).days
+print(f'{left} days until the report deadline.')
+<|endoftext|>
+def seismic_label(intensity):
+    if intensity >= 5:
+        return 'strong'
+    elif intensity >= 3:
+        return 'moderate'
+    return 'weak'
+<|endoftext|>
+rice = float(input('How many cups of rice will you cook? '))
+water = rice * 1.2
+print(f'Use {water:.1f} cups of water.')
+<|endoftext|>
+matrix = [[1, 2, 3], [4, 5, 6]]
+flipped = []
+for row in matrix:
+    flipped.append(row[::-1])
+print(flipped)
+<|endoftext|>
+def count_vowels_in_names(names):
+    total = 0
+    for name in names:
+        total += sum(1 for c in name.lower() if c in 'aeiou')
+    return total
+<|endoftext|>
+queue = ['report', 'slides', 'code']
+while queue:
+    task = queue.pop(0)
+    print(f'Submitting {task}')
+print('All tasks were submitted.')
+<|endoftext|>
+speed = float(input('Enter the wind speed in m/s: '))
+if speed >= 15:
+    print('Do not fly the drone.')
+elif speed >= 8:
+    print('Fly the drone with care.')
+else:
+    print('You can fly the drone.')
+<|endoftext|>
+def to_seconds(hours, minutes, seconds):
+    return hours * 3600 + minutes * 60 + seconds
+<|endoftext|>
+import csv
+with open('experiment.csv') as f:
+    reader = csv.reader(f)
+    for row in reader:
+        print(row[0], row[-1])
+<|endoftext|>
+scores = {'math': 72, 'physics': 58, 'english': 81}
+weakest = min(scores, key=scores.get)
+print(f'You should review {weakest} first.')
